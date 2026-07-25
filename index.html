@@ -242,7 +242,6 @@
                 <div>
                     <label class="block text-xs font-bold text-[#7A5949] mb-1">อีเมล</label>
                     <input type="email" id="auth-email" placeholder="example@mail.com" class="w-full px-4 py-3 bg-[#FAF7F2] border border-[#EFE2D5] rounded-xl text-sm text-[#5C4033] focus:outline-none focus:border-[#D47A86]">
-                    <p class="text-[10px] text-[#D47A86] mt-1 font-medium">💡 แอดมินล็อกอินใช้: admin@store.com / รหัสผ่าน: admin1234</p>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#7A5949] mb-1">รหัสผ่าน</label>
@@ -1267,7 +1266,7 @@
                     <div class="w-full md:w-1/3">
                         <h3 class="font-bold text-xl text-[#5C4033] mb-4">เพิ่มหมวดหมู่</h3>
                         <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#EFE2D5]">
-                            <input type="text" id="ac-name" placeholder="ชื่อหมวดหมู่ใหม่ (กด Enter ได้เลย)" onkeypress="if(event.key === 'Enter') adminAddCategory()" class="w-full px-4 py-2 border border-gray-200 rounded-xl bg-gray-50 mb-3 focus:outline-none focus:border-[#D47A86]">
+                            <input type="text" id="ac-name" placeholder="ชื่อหมวดหมู่ใหม่" class="w-full px-4 py-2 border border-gray-200 rounded-xl bg-gray-50 mb-3 focus:outline-none focus:border-[#D47A86]">
                             <button onclick="adminAddCategory()" class="w-full py-2.5 bg-[#D47A86] text-white font-bold rounded-xl hover:bg-[#C26773] transition shadow-md">เพิ่มเลย</button>
                         </div>
                     </div>
@@ -1308,11 +1307,9 @@
         window.adminDeleteCategory = function(id) {
             openConfirmModal('ลบหมวดหมู่', `แน่ใจไหม? แอปในหมวดหมู่นี้อาจไม่แสดงผลได้ถูกต้อง`, () => {
                 db.categories = db.categories.filter(c => c.id !== id);
-                if (activeCategory === id) { activeCategory = 'all'; } // Reset filter safely
                 saveDB();
                 switchAdminTab('categories');
                 renderCategoryFilters();
-                renderProducts(); // Refresh products incase category vanished
                 showToast('ลบหมวดหมู่สำเร็จ 🗑️');
             });
         };
